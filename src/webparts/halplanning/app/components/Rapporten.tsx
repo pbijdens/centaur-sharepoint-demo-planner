@@ -15,7 +15,7 @@ import {
 } from '@fluentui/react-components';
 import { ArrowDownloadRegular, CopyRegular, ShareRegular } from '@fluentui/react-icons';
 import { Diensten, useDiensten } from '../AppContext';
-import { begin, datumKort, datumNumeriek, duurTekst, naarInvoerDatum, plusDagen, tijd, vanInvoer } from '../logic/datum';
+import { begin, datumKort, datumNumeriekMetDag, duurTekst, naarInvoerDatum, plusDagen, tijd, vanInvoer } from '../logic/datum';
 import { begeleiderNamen, borrelLabel, DemoRij, demoRijen, hulpGezocht, komendeDemos } from '../logic/rapportage';
 import { Begeleider, Status } from '../model';
 import type { FactuurDeel } from '../rapporten/excel';
@@ -205,7 +205,7 @@ export function LijstDialoog(props: { soort?: 'hulp' | 'komend'; onSluit: () => 
                                 {r.compleet ? '✓' : 'Nog ' + (r.demo.begeleidersNodig - r.toegewezen) + ' nodig'}
                               </td>
                             )}
-                            <td>{datumNumeriek(r.demo.start)}</td>
+                            <td style={{ whiteSpace: 'nowrap' }}>{datumNumeriekMetDag(r.demo.start)}</td>
                             <td>{tijd(r.demo.start)}</td>
                             <td>{duurTekst(r.demo.duurMinuten)}</td>
                             <td>

@@ -1,5 +1,5 @@
 import { afsprakenVoorDemo, HELP_GEZOCHT, locatieTekst, plaatsItems, AgendaItem, opnieuwAanmaken, verschuiving } from './agenda';
-import { naarGraphDatumTijd, vanGraphDatumTijd, vanInvoer, duurTekst } from './datum';
+import { naarGraphDatumTijd, vanGraphDatumTijd, vanInvoer, duurTekst, datumNumeriekMetDag } from './datum';
 import { allenBeantwoorden, parseAdressen, splitsCitaat, voegInNaBody, antwoordOnderwerp, naarTekst, antwoordHtml, bodyInhoud, citaatHtml } from './mail';
 import { alleenGewijzigd, conflictVelden, gelijkeWaarde } from './conflict';
 import { bewaarGrens, FoutBegrenzer, foutDetails } from './foutlog';
@@ -47,6 +47,12 @@ describe('datum', () => {
     expect(duurTekst(45)).toBe('45 min');
     expect(duurTekst(60)).toBe('1 uur');
     expect(duurTekst(90)).toBe('1:30 uur');
+  });
+
+  it('zet de afgekorte dag voor een numerieke datum', () => {
+    expect(datumNumeriekMetDag(new Date(2026, 10, 2, 14, 30))).toBe('MA 02-11-2026');
+    expect(datumNumeriekMetDag(new Date(2026, 11, 10))).toBe('DO 10-12-2026');
+    expect(datumNumeriekMetDag(new Date(2026, 11, 13))).toBe('ZO 13-12-2026');
   });
 });
 
