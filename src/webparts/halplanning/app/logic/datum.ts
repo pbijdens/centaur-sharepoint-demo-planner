@@ -70,6 +70,13 @@ export function datumNumeriek(d: Date): string {
   return tweeCijfers(d.getDate()) + '-' + tweeCijfers(d.getMonth() + 1) + '-' + d.getFullYear();
 }
 
+const dagAfkortingen = ['ZO', 'MA', 'DI', 'WO', 'DO', 'VR', 'ZA'];
+
+/** "MA 02-11-2026" */
+export function datumNumeriekMetDag(d: Date): string {
+  return dagAfkortingen[d.getDay()] + ' ' + datumNumeriek(d);
+}
+
 export function tijd(d: Date): string {
   return naarInvoerTijd(d);
 }
